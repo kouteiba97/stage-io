@@ -1,0 +1,320 @@
+/* HowItWorks.css - Ultra-Compact Viewport Optimized Design with Global Theme Match */
+
+.hiw-section {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #050505;
+    padding: 8vh 0;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Atmospheric Box-Shadows (Shadows not Colors) */
+.hiw-section::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    z-index: 1;
+    pointer-events: none;
+    box-shadow:
+        -300px 300px 600px 200px rgba(176, 38, 255, 0.3),
+        300px -200px 700px 250px rgba(30, 136, 229, 0.3),
+        -400px -100px 500px 150px rgba(123, 31, 162, 0.25);
+}
+
+.hiw-section::after {
+    display: none;
+}
+
+
+.hiw-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 60px);
+    position: relative;
+    z-index: 5;
+}
+
+/* ============ HEADER ============ */
+/* ============ HEADER CARD ============ */
+.hiw-header-card {
+    background: rgba(15, 15, 15, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 20px 30px;
+    margin-bottom: 20px;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(158, 89, 255, 0.15),
+        0 0 20px rgba(0, 102, 255, 0.15);
+    /* Subtle purple shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hiw-header-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(139, 92, 246, 0.3),
+        0 0 30px rgba(0, 102, 255, 0.2);
+}
+
+.hiw-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.hiw-header-titles {
+    flex: 1;
+}
+
+.hiw-pre-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.hiw-main-title {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(24px, 4vw, 28px);
+    font-weight: 200;
+    color: white;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hiw-header-divider {
+    flex: 1;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    opacity: 0.3;
+}
+
+.hiw-line-arrow {
+    width: 100%;
+    height: 2px;
+}
+
+.hiw-header-desc {
+    flex: 1.5;
+    max-width: 500px;
+}
+
+.hiw-header-desc p {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ============ PROCESS FLOW ============ */
+.hiw-flow-wrapper {
+    position: relative;
+    height: clamp(200px, 35vh, 240px);
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Background Wave */
+.hiw-wave-background {
+    position: absolute;
+    top: 40%;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+}
+
+.hiw-wave-svg {
+    width: 100%;
+    height: 100px;
+}
+
+/* Steps Containment */
+.hiw-steps-flex {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    height: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+.hiw-step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 250px;
+    position: relative;
+    height: 100%;
+}
+
+/* Circle Zigzag */
+.hiw-circle-wrap {
+    transition: transform 0.4s ease;
+}
+
+.hiw-circle-wrap.low {
+    transform: translateY(clamp(40px, 8vh, 60px));
+}
+
+.hiw-circle-wrap.high {
+    transform: translateY(0px);
+}
+
+/* The Circle */
+.hiw-circle {
+    width: clamp(80px, 12vw, 100px);
+    height: clamp(80px, 12vw, 100px);
+    background: linear-gradient(135deg, #9e59ff, #ff1b90);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 0 30px rgba(158, 89, 255, 0.5),
+        0 0 15px rgba(0, 102, 255, 0.3);
+    border: 10px solid #050505;
+    /* Matches new black bg */
+}
+
+.hiw-number {
+    font-family: 'Inter', sans-serif;
+    font-size: 36px;
+    /* Reduced from 48px */
+    font-weight: 800;
+    color: #12111d;
+}
+
+/* Info Text Below */
+.hiw-info {
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+}
+
+.hiw-info-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+    white-space: nowrap;
+}
+
+.hiw-arrow {
+    margin-right: 8px;
+    opacity: 0.6;
+    font-weight: 300;
+}
+
+.hiw-info-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============================================================
+   RESPONSIVE — How It Works
+   ============================================================ */
+
+/* Tablets and below (<= 1200px): stack steps vertically */
+@media (max-width: 1200px) {
+    .hiw-header {
+        flex-direction: column;          /* Stack title + divider + description vertically */
+        text-align: center;              /* Center text in stacked header */
+        margin-bottom: 40px;             /* Spacing before the steps below */
+    }
+
+    .hiw-header-divider {
+        display: none;                   /* Hide decorative divider — irrelevant when stacked */
+    }
+
+    .hiw-steps-flex {
+        flex-direction: column;          /* Stack the steps vertically instead of in a row */
+        align-items: center;             /* Center each step in the column */
+        gap: 60px;                       /* Generous gap between stacked steps */
+        height: auto;                    /* Let height grow with content */
+    }
+
+    .hiw-step-item {
+        width: 100%;                     /* Each step uses full width when stacked */
+        height: auto;                    /* Drop fixed step height when stacked */
+    }
+
+    .hiw-circle-wrap {
+        transform: none !important;      /* Remove the zig-zag offset on stacked layout */
+    }
+
+    .hiw-info {
+        position: static;                /* Drop absolute positioning when stacked */
+        transform: none;                 /* Remove translate centering */
+        margin-top: 20px;                /* Add spacing between circle and label text */
+    }
+
+    .hiw-wave-background {
+        display: none;                   /* Hide background wave SVG when steps are stacked */
+    }
+
+    .hiw-flow-wrapper {
+        height: auto;                    /* Drop fixed height so column can grow naturally */
+    }
+}
+
+/* Phones (<= 600px) — tighter spacing and smaller circles */
+@media (max-width: 600px) {
+    .hiw-header-card {
+        padding: 16px 20px;              /* Tighter card padding on phones */
+        border-radius: 16px;             /* Slightly smaller corner radius */
+    }
+
+    .hiw-pre-title {
+        font-size: 12px;                 /* Smaller eyebrow text on phones */
+    }
+
+    .hiw-main-title {
+        font-size: 22px;                 /* Smaller section heading on phones */
+    }
+
+    .hiw-circle {
+        width: 70px;                     /* Smaller process circle on phones */
+        height: 70px;                    /* Match width to keep circle round */
+        border-width: 6px;               /* Thinner border on smaller circle */
+    }
+
+    .hiw-number {
+        font-size: 28px;                 /* Smaller number inside the circle */
+    }
+
+    .hiw-info-title {
+        font-size: 16px;                 /* Smaller step title on phones */
+        white-space: normal;             /* Allow wrapping if title is long */
+    }
+
+    .hiw-info-sub {
+        font-size: 13px;                 /* Smaller step description text */
+    }
+
+    .hiw-steps-flex {
+        gap: 40px;                       /* Tighter spacing between steps on phones */
+    }
+}

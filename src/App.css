@@ -1,0 +1,313 @@
+/* App.css */
+/* Import the elegant Serif font from the design */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+/* 1. Global fix for the 'shade' and screen size */
+.app {
+  background-color: #050505;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Fixes the 'bigger than screen' issue */
+  color: white;
+}
+
+/* --- Simple Fixed Navbar --- */
+.simple-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 5%;
+  z-index: 1000;
+  background: transparent;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 3rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-menu li a {
+  color: #e0e0e0;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-menu li a:hover {
+  color: #ff1b90;
+}
+
+.nav-cta {
+  font-weight: 700 !important;
+}
+
+/* --- Main Content --- */
+.main-content {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+/* 2. Create the distance between writing and pic */
+.content-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Pushes text left, pic right */
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.text-content {
+  flex: 0 0 45%;
+  text-align: left;
+  padding-left: 2%;
+  z-index: 10;
+}
+
+/* Typography */
+.main-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 8vw, 3.8rem);
+  /* Fluid Heading */
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+  letter-spacing: -1px;
+}
+
+.highlight {
+  /* Matching the purple-to-magenta gradient exactly */
+  background: linear-gradient(to right, #9e59ff, #ff1b90);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* The design uses a slight italic for the colorful words */
+  font-style: italic;
+  display: inline-block;
+}
+
+.subheading {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  font-weight: 400;
+  color: #b0b0b0;
+  line-height: 1.6;
+  max-width: 420px;
+  /* Forces the text to wrap like the design */
+  margin-bottom: 3rem;
+}
+
+/* Button: Perfect Magenta Pill */
+/* Button: Purple to Orange Gradient Pill */
+.cta-button {
+  background: linear-gradient(90deg, #9e59ff 0%, #ff8c6b 100%);
+  color: white;
+  border: none;
+  padding: 18px 50px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(158, 89, 255, 0.3);
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(255, 140, 107, 0.5);
+}
+
+/* 4. Image Blending & Container */
+.image-container {
+  flex: 0 0 55%;
+  position: relative;
+  /* Container for the glow orbs */
+  display: flex;
+  justify-content: flex-end;
+  /* Aligns pic to the far right */
+}
+
+.main-image {
+  width: 100%;
+  max-width: 700px;
+  /* Adjust based on your asset size */
+  height: auto;
+  z-index: 2;
+  /* mix-blend-mode: screen; REMOVED to keep original colors */
+  /* REMOVES THE BLACK BOX AROUND THE PIC */
+  transform: rotate(-30deg);
+  /* Matches your preferred rotation - Tilted Left */
+}
+
+/* THE BEAUTIFUL MIXED SHADOWS */
+.image-container::before,
+.image-container::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: 1;
+  opacity: 0.7;
+  mix-blend-mode: screen;
+}
+
+/* The Vibrant Pink/Magenta Glow - Mixed Top */
+.image-container::before {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #ff00cc 0%, #aa00ff 50%, rgba(170, 0, 255, 0) 70%);
+  top: -10%;
+  right: -5%;
+}
+
+/* The Cyan/Blue Glow - Mixed Bottom */
+.image-container::after {
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, #00d4ff 0%, #0099ff 50%, rgba(0, 153, 255, 0) 70%);
+  bottom: -10%;
+  right: 15%;
+}
+
+/* ============================================================
+   RESPONSIVE ADJUSTMENTS — App.css
+   Each rule below is annotated with what it does on small screens
+   ============================================================ */
+
+/* Tablets and small desktops (<= 1024px) */
+@media (max-width: 1024px) {
+  .main-content {
+    height: auto;                  /* Release the fixed 100vh so content can flow naturally */
+    padding-top: 140px;            /* Push below the fixed navbar so nothing overlaps */
+    padding-bottom: 80px;          /* Breathing room before the next section */
+  }
+
+  .content-container {
+    flex-direction: column;        /* Stack hero text + image vertically instead of side-by-side */
+    text-align: center;            /* Center text once it's above the image */
+  }
+
+  .text-content {
+    flex: auto;                    /* Drop the fixed 45% basis so it can fill width */
+    margin-bottom: 3rem;           /* Space between stacked text block and image */
+    max-width: 100%;               /* Allow text container to use the whole column */
+    padding-left: 0;               /* Remove the desktop-only left indentation */
+  }
+
+  .main-heading {
+    font-size: 3rem;               /* Smaller hero heading so it fits a tablet width */
+  }
+
+  .subheading {
+    margin: 0 auto 2.5rem auto;    /* Center the subheading once layout is centered */
+  }
+
+  .image-container {
+    flex: auto;                    /* Drop fixed 55% width so image sits centered */
+    width: 100%;                   /* Image container fills the column */
+    justify-content: center;       /* Center the image instead of right-aligning */
+  }
+
+  .main-image {
+    max-width: 500px;              /* Cap image size on tablet so it doesn't dominate */
+    transform: rotate(-5deg);      /* Less rotation on mobile so it doesn't overflow */
+  }
+
+  .image-container::before,
+  .image-container::after {
+    width: 250px;                  /* Shrink the decorative glow orbs to fit smaller layout */
+    height: 250px;                 /* Match shrunk width to keep the orbs circular */
+  }
+}
+
+/* Phones (<= 600px) — extra fine-tuning for very narrow viewports */
+@media (max-width: 600px) {
+  .simple-navbar {
+    padding: 1rem 4%;              /* Slimmer navbar padding on phones to save space */
+  }
+
+  .nav-menu {
+    gap: 1.2rem;                   /* Closer-spaced links so the menu fits on small screens */
+  }
+
+  .main-heading {
+    font-size: 2rem;               /* Smaller hero heading for narrow phone screens */
+  }
+
+  .cta-button {
+    padding: 14px 28px;            /* Smaller CTA button on phones */
+    font-size: 0.85rem;            /* Smaller label so it fits within button on phone */
+    letter-spacing: 1.5px;         /* Reduced letter-spacing for compact fit */
+  }
+
+  .placeholder-content h2 {
+    font-size: 2.2rem;             /* Smaller placeholder section title on phones */
+  }
+
+  .placeholder-content p {
+    font-size: 1rem;               /* Smaller body text on phones */
+  }
+}
+
+/* Placeholder Section Styling */
+.section-placeholder {
+  width: 100%;
+  min-height: 100vh;
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+}
+
+.placeholder-content {
+  text-align: center;
+  color: #ffffff;
+}
+
+.placeholder-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  background: linear-gradient(to right, #9e59ff, #ff1b90);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 20px;
+}
+
+.placeholder-content p {
+  font-size: 1.2rem;
+  color: #b0b0b0;
+}

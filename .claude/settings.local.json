@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(code \"D:/stage-io-main/stage-io-main\" \"D:/stage-io-main/stage-io-main/src/responsive.css\" \"D:/stage-io-main/stage-io-main/src/App.css\" \"D:/stage-io-main/stage-io-main/src/main.jsx\" \"D:/stage-io-main/stage-io-main/src/components/Navbar/Navbar.css\" \"D:/stage-io-main/stage-io-main/src/components/CompanySidebar.css\" \"D:/stage-io-main/stage-io-main/src/components/Hero/Hero.css\" \"D:/stage-io-main/stage-io-main/src/components/AboutUs/AboutUs.css\" \"D:/stage-io-main/stage-io-main/src/components/HowItWorks/HowItWorks.css\" \"D:/stage-io-main/stage-io-main/src/components/Footer/Footer.css\" \"D:/stage-io-main/stage-io-main/src/pages/auth/auth.css\" \"D:/stage-io-main/stage-io-main/src/pages/company/CompanyDashboard.css\" \"D:/stage-io-main/stage-io-main/src/pages/student/StudentDashboard.css\")",
+      "Bash(npm run *)",
+      "Bash(npm install *)",
+      "Bash(python -c \"import django; print\\('django', django.get_version\\(\\)\\)\")",
+      "Bash(pip install *)",
+      "Bash(python manage.py runserver 8000)",
+      "Bash(git -C \"D:/stage-io-main/stage-io-main\" rev-parse --is-inside-work-tree)",
+      "Bash(git config *)",
+      "Bash(git ls-remote *)",
+      "Bash(git -C \"D:/stage-io-main/stage-io-main\" init -b main)",
+      "Bash(git -C \"D:/stage-io-main/stage-io-main\" remote add origin https://github.com/kouteiba97/stage-io.git)",
+      "Bash(git -C \"D:/stage-io-main/stage-io-main\" add .)"
+    ]
+  }
+}

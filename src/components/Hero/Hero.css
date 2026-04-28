@@ -1,0 +1,143 @@
+.hero-section {
+    min-height: 100vh;
+    background-color: #050505;
+    /* Matching your theme */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 60px;
+    /* Standard starting offset for Hero */
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1440px;
+    width: 100%;
+    padding: 0 clamp(20px, 5vw, 60px);
+}
+
+.text-content {
+    flex: 1;
+    z-index: 2;
+}
+
+.main-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 24px;
+    max-width: 800px;
+}
+
+.highlight {
+    background: linear-gradient(to right, #9e59ff, #ff1b90);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subheading {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 40px;
+}
+
+.cta-button {
+    background: linear-gradient(90deg, #9e59ff 0%, #ff1b90 100%);
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.image-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.main-image {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    z-index: 2;
+    filter: drop-shadow(0 0 30px rgba(139, 92, 246, 0.3));
+    /* Transform handled in JSX to combine with Framer Motion */
+}
+
+.image-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ============================================================
+   RESPONSIVE — Hero
+   ============================================================ */
+
+/* Tablet and below (<= 968px): stack image above text */
+@media (max-width: 968px) {
+    .hero-content {
+        flex-direction: column-reverse; /* Image first, text below for visual hierarchy */
+        text-align: center;              /* Center text in stacked layout */
+        padding-top: 40px;               /* Less top spacing on tablet */
+    }
+
+    .text-content {
+        margin-top: 40px;                /* Spacing between image above and text below */
+    }
+
+    .main-heading {
+        font-size: 2.5rem;               /* Smaller hero heading on tablet */
+    }
+}
+
+/* Phones (<= 600px) — tighter spacing and smaller decorative glow */
+@media (max-width: 600px) {
+    .hero-section {
+        padding-top: 100px;              /* Account for navbar but reduce extra space */
+        min-height: auto;                /* Don't force full viewport height on phones */
+    }
+
+    .main-heading {
+        font-size: 2rem;                 /* Smaller hero heading on phones */
+        line-height: 1.2;                /* Tighter line-height on smaller font */
+    }
+
+    .subheading {
+        font-size: 0.95rem;              /* Smaller subheading body text */
+        margin-bottom: 28px;             /* Less spacing before CTA on phones */
+    }
+
+    .cta-button {
+        padding: 12px 26px;              /* Compact CTA button on phones */
+        font-size: 0.85rem;              /* Smaller button label */
+    }
+
+    .image-glow {
+        width: 200px;                    /* Smaller decorative glow on phones */
+        height: 200px;                   /* Match width for circular glow */
+    }
+}
